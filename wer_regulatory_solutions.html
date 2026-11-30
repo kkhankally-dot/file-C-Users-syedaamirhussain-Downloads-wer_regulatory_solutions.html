@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WER Regulatory Solutions | Global Regulatory Affairs & Compliance Consulting</title>
+  <meta name="description" content="Helping businesses achieve global regulatory compliance across FDA (USA), EMA (EU), MHRA (UK), and Health Canada. Led by Principal Consultant Dr. Zia Ud Din." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Theme Initialization Script (Prevents Flash of Wrong Theme) -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('wer-theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind Config & Design Tokens -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+            tealaccent: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            },
+            obsidian: {
+              950: '#060B19',
+              900: '#0B1224',
+              800: '#0F172A',
+              700: '#1E293B',
+            }
+          },
+          boxShadow: {
+            'soft-light': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            'soft-dark': '0 10px 40px -10px rgba(0, 0, 0, 0.55)',
+            'glow-cyan': '0 0 30px -5px rgba(56, 189, 248, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth Theme Transitions */
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-subtle: #E2E8F0;
+      --grid-color: rgba(2, 132, 199, 0.07);
+    }
+
+    html.dark {
+      --bg-primary: #060B19;
+      --bg-secondary: #0F172A;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --border-subtle: #1E293B;
+      --grid-color: rgba(56, 189, 248, 0.06);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1), color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-x: hidden;
+    }
+
+    .theme-card {
+      background-color: var(--bg-secondary);
+      border-color: var(--border-subtle);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Subtle Clinical Architectural Mesh Background */
+    .clinical-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    }
+
+    /* Glassmorphic Navbar */
+    .glass-nav {
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    html.dark .glass-nav {
+      background: rgba(6, 11, 25, 0.82);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+
+    /* Subtle Pulse Orb Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-14px) scale(1.03); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- Custom Precision Regulatory Shield & Helix SVG -->
+            <svg class="w-6 h-6 text-white dark:text-obsidian-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-none">
+              WER <span class="text-brand-600 dark:text-brand-400">Regulatory</span>
+            </span>
+            <span class="text-[11px] font-medium tracking-widest uppercase text-slate-500 dark:text-slate-400 mt-1">
+              Global Compliance Solutions
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#services" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Services</a>
+          <a href="#pathway-finder" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Pathway Tool</a>
+          <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About Dr. Zia</a>
+          <a href="#global-markets" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Global Reach</a>
+          <a href="#insights" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Knowledge Hub</a>
+          <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle + CTA + Mobile Menu -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          
+          <!-- Animated Dark/Light Theme Toggle Button -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle Dark and Light Mode"
+            class="relative inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-obsidian-800 text-slate-700 dark:text-amber-300 hover:border-brand-500 dark:hover:border-brand-400 shadow-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+            title="Switch Light / Dark Theme"
+          >
+            <!-- Sun Icon (shown in Dark Mode) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block transition-transform duration-500 rotate-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in Light Mode) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Primary CTA Button -->
+          <a
+            href="#contact"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white dark:text-obsidian-950 bg-gradient-to-r from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400 hover:opacity-95 shadow-md hover:shadow-lg transition-all"
+          >
+            <span>Book Free Consultation</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-200"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 px-4 pt-4 pb-6 space-y-3 shadow-xl">
+      <a href="#services" class="mobile-link block px-3 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Services & Industries</a>
+      <a href="#pathway-finder" class="mobile-link block px-3 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Regulatory Pathway Tool</a>
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">About Dr. Zia Ud Din</a>
+      <a href="#global-markets" class="mobile-link block px-3 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Global Jurisdictions</a>
+      <a href="#insights" class="mobile-link block px-3 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Regulatory Knowledge Hub</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Contact & Zoom Booking</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-link flex items-center justify-center gap-2 w-full py-3 rounded-xl font-semibold text-white dark:text-obsidian-950 bg-gradient-to-r from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400">
+          <span>Book Free Consultation</span>
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 clinical-grid overflow-hidden">
+    <!-- Ambient Glowing Gradient Orbs -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-400/20 dark:bg-brand-500/15 blur-3xl animate-float-slow"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-40 -right-24 w-[28rem] h-[28rem] rounded-full bg-tealaccent-400/20 dark:bg-tealaccent-500/15 blur-3xl animate-float-slow" style="animation-delay: 2s;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Column: Authoritative Value Proposition -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          <!-- Authority Pill Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-brand-200 dark:border-brand-500/30 bg-brand-50/90 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-semibold shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tealaccent-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tealaccent-500"></span>
+            </span>
+            <span>FDA (USA) • EMA (EU) • MHRA (UK) • Health Canada</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            Helping Businesses Achieve
+            <span class="bg-gradient-to-r from-brand-600 via-tealaccent-600 to-brand-500 dark:from-brand-400 dark:via-tealaccent-400 dark:to-cyan-300 bg-clip-text text-transparent">
+              Global Regulatory Compliance
+            </span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            End-to-end regulatory strategy, technical dossier compilation (eCTD, DMF, 510(k), MoCRA, EU MDR), and global market approvals for Pharmaceuticals, Medical Devices, Cosmetics, Food & Dietary Supplements.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+            <a
+              href="#contact"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-bold text-white dark:text-obsidian-950 bg-gradient-to-r from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+            >
+              <i data-lucide="calendar-check" class="w-5 h-5"></i>
+              <span>Book a Free Consultation</span>
+            </a>
+            <a
+              href="#services"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 shadow-sm hover:-translate-y-0.5 transition-all"
+            >
+              <span>Explore Services</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Principal Consultant Quick Endorsement -->
+          <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-tealaccent-600 dark:text-tealaccent-400"></i>
+              <span>Led by <strong class="text-slate-800 dark:text-slate-200">Dr. Zia Ud Din</strong></span>
+            </div>
+            <span class="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+              <span>Response within <strong class="text-slate-800 dark:text-slate-200">24 Hours</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Regulatory Pathway Quick-Finder Widget -->
+        <div id="pathway-finder" class="lg:col-span-5">
+          <div class="theme-card rounded-3xl border p-6 sm:p-8 shadow-soft-light dark:shadow-soft-dark relative overflow-hidden">
+            <!-- Top Accent Bar -->
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-brand-600 via-tealaccent-500 to-brand-400"></div>
+
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Interactive Tool</span>
+                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-0.5">
+                  Regulatory Pathway Quick-Finder
+                </h2>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">
+              Select your product sector and target market to view mandatory regulatory pathways & key filings.
+            </p>
+
+            <!-- Selectors -->
+            <div class="space-y-4">
+              <div>
+                <label for="finder-category" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+                  1. Product Category
+                </label>
+                <select
+                  id="finder-category"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-4 py-3 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-colors"
+                >
+                  <option value="pharma">Pharmaceuticals & APIs</option>
+                  <option value="devices">Medical Devices & IVDs</option>
+                  <option value="cosmetics" selected>Cosmetics & Personal Care</option>
+                  <option value="food">Food & Beverage</option>
+                  <option value="supplements">Dietary Supplements & Nutraceuticals</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="finder-market" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+                  2. Target Market / Authority
+                </label>
+                <select
+                  id="finder-market"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-4 py-3 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-colors"
+                >
+                  <option value="usa" selected>United States (FDA)</option>
+                  <option value="eu">European Union (EMA / EU MDR / CPNP)</option>
+                  <option value="uk">United Kingdom (MHRA / UKCA)</option>
+                  <option value="canada">Canada (Health Canada)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Dynamic Pathway Output Card -->
+            <div id="pathway-result" class="mt-6 rounded-2xl border border-brand-200/80 dark:border-brand-500/25 bg-brand-50/60 dark:bg-obsidian-900/90 p-4 sm:p-5 space-y-3 transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <span id="pathway-authority-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-600 text-white dark:bg-brand-400 dark:text-obsidian-950">
+                  US FDA • MoCRA Framework
+                </span>
+                <span id="pathway-timeline" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Est. Setup: 1–3 Weeks
+                </span>
+              </div>
+
+              <h3 id="pathway-title" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                Mandatory FDA MoCRA Facility & Product Listing
+              </h3>
+
+              <ul id="pathway-steps" class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <!-- Populated dynamically via JS -->
+              </ul>
+
+              <div class="pt-2">
+                <button
+                  type="button"
+                  id="pathway-cta-btn"
+                  class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-white dark:text-obsidian-950 bg-slate-900 dark:bg-brand-400 hover:bg-brand-600 dark:hover:bg-brand-300 transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>Request Tailored Roadmap for This Pathway</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRUST & METRICS BAR ==================== -->
+  <section class="py-8 border-y border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-obsidian-900/70 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div class="flex items-center gap-4 p-3 rounded-2xl">
+          <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">8+ Years</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Regulatory Expertise</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 p-3 rounded-2xl">
+          <div class="w-12 h-12 rounded-2xl bg-tealaccent-500/10 text-tealaccent-600 dark:text-tealaccent-400 flex items-center justify-center shrink-0">
+            <i data-lucide="globe-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">300+</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Global Clients Served</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 p-3 rounded-2xl">
+          <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">5+ Regions</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">USA, EU, UK, Canada & Global</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 p-3 rounded-2xl">
+          <div class="w-12 h-12 rounded-2xl bg-tealaccent-500/10 text-tealaccent-600 dark:text-tealaccent-400 flex items-center justify-center shrink-0">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">&lt; 24 Hrs</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Consultant Response Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES & REGULATED INDUSTRIES ==================== -->
+  <section id="services" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-12">
+        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-100/80 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300">
+          Regulated Industries & Core Services
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+          Comprehensive Regulatory Affairs Across Life Sciences & Consumer Health
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
+          Filter by industry sector or inspect full compliance deliverables, technical documentation standards, and regulatory FAQs.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Pills -->
+      <div id="service-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+        <button data-filter="all" class="service-filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white dark:bg-brand-400 dark:text-obsidian-950 shadow-sm transition-all">
+          All Industries (6)
+        </button>
+        <button data-filter="pharma" class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+          Pharmaceuticals
+        </button>
+        <button data-filter="devices" class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+          Medical Devices
+        </button>
+        <button data-filter="cosmetics" class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+          Cosmetics & MoCRA
+        </button>
+        <button data-filter="food" class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+          Food & Beverage
+        </button>
+        <button data-filter="supplements" class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+          Dietary Supplements
+        </button>
+        <button data-filter="strategy" class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+          Global Strategy
+        </button>
+      </div>
+
+      <!-- Services Cards Grid -->
+      <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Rendered dynamically from structured JS data for interactive modal & filter support -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT DR. ZIA UD DIN & CORE VALUES ==================== -->
+  <section id="about" class="py-20 lg:py-28 bg-slate-100/70 dark:bg-obsidian-900/60 border-y border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Executive Profile Card -->
+        <div class="lg:col-span-5">
+          <div class="theme-card rounded-3xl border p-7 sm:p-8 shadow-soft-light dark:shadow-soft-dark relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-brand-500/10 blur-2xl"></div>
+
+            <!-- Executive Avatar & Badge -->
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400 p-0.5 shadow-md shrink-0">
+                <div class="w-full h-full rounded-[14px] bg-slate-900 dark:bg-obsidian-950 flex items-center justify-center text-white font-display font-extrabold text-2xl tracking-tight">
+                  DZ
+                </div>
+              </div>
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tealaccent-500/15 text-tealaccent-700 dark:text-tealaccent-300 mb-1">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Principal Consultant
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">
+                  Dr. Zia Ud Din
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                  Global Regulatory Affairs & Compliance Specialist
+                </p>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              With over <strong class="text-slate-900 dark:text-white">8+ years of specialized regulatory affairs experience</strong>, Dr. Zia Ud Din has guided <strong class="text-slate-900 dark:text-white">300+ pharmaceutical, medical device, cosmetic, and nutraceutical enterprises</strong> across Asia, North America, and Europe through complex FDA, EMA, MHRA, and Health Canada submissions.
+            </p>
+
+            <!-- Credentials Checklist -->
+            <div class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-5 text-xs sm:text-sm">
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-0.5"></i>
+                <span class="text-slate-700 dark:text-slate-300">Expert in eCTD Publishing, DMF, ANDA/NDA, 510(k) & EU MDR</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-0.5"></i>
+                <span class="text-slate-700 dark:text-slate-300">US FDA MoCRA, EU CPNP & Amazon US Import Compliance Authority</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-0.5"></i>
+                <span class="text-slate-700 dark:text-slate-300">Based in Bao'an District, Shenzhen — Bridging Asian Manufacturing with Western Regulatory Standards</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Direct Consultation</div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">1-on-1 Zoom Strategy Call</div>
+              </div>
+              <button
+                type="button"
+                onclick="openZoomModal()"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold text-white dark:text-obsidian-950 bg-brand-600 dark:bg-brand-400 hover:opacity-90 transition-opacity"
+              >
+                Schedule with Dr. Zia
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Why Choose WER & Core Values -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-4">
+            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-tealaccent-500/15 text-tealaccent-700 dark:text-tealaccent-300">
+              Why Choose WER Regulatory Solutions
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+              Precision Dossiers. Zero Guesswork. Faster Market Entry.
+            </h2>
+            <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+              Regulatory rejections and customs detentions cost businesses months of lost revenue. We combine deep scientific scrutiny with up-to-the-minute agency intelligence to ensure your submissions pass review cleanly the first time.
+            </p>
+          </div>
+
+          <!-- 3 Core Values Grid -->
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div class="theme-card rounded-2xl border p-5">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3.5">
+                <i data-lucide="scale" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Integrity</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Transparent gap assessments, honest timelines, and strict confidentiality for your proprietary formulations and IP.
+              </p>
+            </div>
+
+            <div class="theme-card rounded-2xl border p-5">
+              <div class="w-10 h-10 rounded-xl bg-tealaccent-500/10 text-tealaccent-600 dark:text-tealaccent-400 flex items-center justify-center mb-3.5">
+                <i data-lucide="file-check-2" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Quality</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Audit-ready technical dossiers, ICH-compliant eCTD sequences, and rigorous label verification against current statutory rules.
+              </p>
+            </div>
+
+            <div class="theme-card rounded-2xl border p-5">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3.5">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Client Success</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                End-to-end lifecycle support—from pre-submission agency meetings to post-market surveillance and Amazon compliance clearance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GLOBAL MARKETS INTERACTIVE SHOWCASE ==================== -->
+  <section id="global-markets" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
+        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-100/80 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300">
+          Global Regulatory Reach
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+          Multi-Jurisdictional Approval Frameworks
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
+          Harmonized regulatory execution across the world's most stringent healthcare and consumer markets.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- USA / FDA -->
+        <div class="theme-card rounded-3xl border p-6 hover:-translate-y-1 hover:shadow-soft-light dark:hover:shadow-soft-dark">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+              United States
+            </span>
+            <span class="font-display font-bold text-sm text-slate-400">US FDA</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+            Food & Drug Administration
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+            Full lifecycle representation, US Agent support, and electronic gateway submissions across all FDA centers.
+          </p>
+          <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 pt-4">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>ANDA, NDA, IND & Type II/III DMF</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>Medical Device 510(k) & Establishment</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>MoCRA Cosmetic & Food Facility Reg.</li>
+          </ul>
+        </div>
+
+        <!-- European Union / EMA -->
+        <div class="theme-card rounded-3xl border p-6 hover:-translate-y-1 hover:shadow-soft-light dark:hover:shadow-soft-dark">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+              European Union
+            </span>
+            <span class="font-display font-bold text-sm text-slate-400">EMA / EU</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+            EMA, EU MDR & CPNP
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+            Seamless access to all 27 EU member states through centralized dossiers, CE technical files, and safety assessments.
+          </p>
+          <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 pt-4">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealaccent-500"></span>EU eCTD & ASMF Submissions</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealaccent-500"></span>EU MDR (2017/745) & CE Marking</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealaccent-500"></span>CPNP Notification, PIF & CPSR Reports</li>
+          </ul>
+        </div>
+
+        <!-- United Kingdom / MHRA -->
+        <div class="theme-card rounded-3xl border p-6 hover:-translate-y-1 hover:shadow-soft-light dark:hover:shadow-soft-dark">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-lg bg-tealaccent-500/10 text-tealaccent-600 dark:text-tealaccent-400">
+              United Kingdom
+            </span>
+            <span class="font-display font-bold text-sm text-slate-400">MHRA / UKCA</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+            MHRA & UK Compliance
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+            Post-Brexit Great Britain & Northern Ireland regulatory registrations, Responsible Person guidance, and UKCA marking.
+          </p>
+          <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 pt-4">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>UK Marketing Authorizations (MA)</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>UKCA Device Registration & PMS</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>UK SCPN Cosmetic Notification</li>
+          </ul>
+        </div>
+
+        <!-- Canada / Health Canada -->
+        <div class="theme-card rounded-3xl border p-6 hover:-translate-y-1 hover:shadow-soft-light dark:hover:shadow-soft-dark">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400">
+              Canada
+            </span>
+            <span class="font-display font-bold text-sm text-slate-400">Health Canada</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+            Health Canada Approvals
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+            Bilingual EN/FR compliant labeling, Natural Health Product licensing, and medical device establishment filings.
+          </p>
+          <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 pt-4">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealaccent-500"></span>DIN, ANDS & Canadian DMF</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealaccent-500"></span>MDEL & Class II–IV MDL Filings</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealaccent-500"></span>CNF Cosmetic & NPN Supplement Licensing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REGULATORY KNOWLEDGE HUB (INSIGHTS & BLOGS) ==================== -->
+  <section id="insights" class="py-20 lg:py-28 bg-slate-100/70 dark:bg-obsidian-900/60 border-y border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3 max-w-2xl">
+          <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-100/80 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300">
+            Regulatory Knowledge Hub
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+            Latest Regulatory Briefings & Compliance Guides
+          </h2>
+        </div>
+
+        <!-- Article Category Filter -->
+        <div class="flex flex-wrap gap-2">
+          <button data-blog-filter="all" class="blog-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white dark:bg-brand-400 dark:text-obsidian-950 transition-all">
+            All Briefings
+          </button>
+          <button data-blog-filter="Cosmetics" class="blog-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">
+            Cosmetics & Amazon
+          </button>
+          <button data-blog-filter="Pharma" class="blog-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">
+            Pharma & eCTD
+          </button>
+          <button data-blog-filter="Food & Supplements" class="blog-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">
+            Food & Supplements
+          </button>
+        </div>
+      </div>
+
+      <!-- Articles Grid -->
+      <div id="articles-grid" class="grid md:grid-cols-2 gap-7">
+        <!-- Populated dynamically via JS with full readable article modal -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE CONSULTATION & CONTACT SECTION ==================== -->
+  <section id="contact" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Left: Contact Information & Direct Zoom Scheduler -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-tealaccent-500/15 text-tealaccent-700 dark:text-tealaccent-300">
+              Start Your Compliance Journey
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+              Speak Directly With Our Regulatory Experts
+            </h2>
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              Have a product ready for export or facing an FDA/EU compliance inquiry? Send us your project scope or book a direct Zoom consultation with Dr. Zia Ud Din.
+            </p>
+          </div>
+
+          <!-- Contact Cards -->
+          <div class="space-y-4">
+            <!-- Email Card -->
+            <div class="theme-card rounded-2xl border p-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Official Regulatory Desk</div>
+                  <a href="mailto:hello@werregsolution.com" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                    hello@werregsolution.com
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="copyEmail()"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 hover:bg-brand-500 hover:text-white transition-colors"
+                title="Copy Email Address"
+              >
+                Copy
+              </button>
+            </div>
+
+            <!-- Office Location Card -->
+            <div class="theme-card rounded-2xl border p-4 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-tealaccent-500/10 text-tealaccent-600 dark:text-tealaccent-400 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Headquarters & Global Operations</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                  Bao'an District, Shenzhen, China 518104
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Serving Clients Worldwide (Remote & On-Site Consulting)
+                </div>
+              </div>
+            </div>
+
+            <!-- Response Time & Zoom Card -->
+            <div class="theme-card rounded-2xl border p-5 bg-gradient-to-br from-brand-50/80 to-tealaccent-500/5 dark:from-obsidian-800 dark:to-obsidian-900">
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-tealaccent-700 dark:text-tealaccent-400">
+                  <span class="w-2 h-2 rounded-full bg-tealaccent-500 animate-pulse"></span>
+                  Guaranteed Response &lt; 24 Hours
+                </span>
+                <i data-lucide="video" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">
+                Prefer a Live Video Walkthrough?
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
+                Reserve a complimentary 20-minute Zoom discovery call to discuss classification, timelines, and fee estimates.
+              </p>
+              <button
+                type="button"
+                onclick="openZoomModal()"
+                class="w-full py-3 px-4 rounded-xl text-sm font-bold text-white dark:text-obsidian-950 bg-slate-900 dark:bg-brand-400 hover:bg-brand-600 dark:hover:bg-brand-300 transition-colors flex items-center justify-center gap-2"
+              >
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+                <span>Book a Zoom Consultation Slot</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Multi-Field Consultation Form -->
+        <div class="lg:col-span-7">
+          <div class="theme-card rounded-3xl border p-6 sm:p-9 shadow-soft-light dark:shadow-soft-dark">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-2">
+              Request a Free Regulatory Assessment
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+              Complete the brief below. All technical details shared are protected under strict NDA standards.
+            </p>
+
+            <form id="consultation-form" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="form-name"
+                    required
+                    placeholder="e.g., Sarah Jenkins"
+                    class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                </div>
+                <div>
+                  <label for="form-email" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+                    Work Email *
+                  </label>
+                  <input
+                    type="email"
+                    id="form-email"
+                    required
+                    placeholder="sarah@company.com"
+                    class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-5">
+                <div>
+                  <label for="form-phone" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+                    Phone / WhatsApp
+                  </label>
+                  <input
+                    type="tel"
+                    id="form-phone"
+                    placeholder="+1 (555) 234-5678"
+                    class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="form-industry" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+                    Industry Sector *
+                  </label>
+                  <select
+                    id="form-industry"
+                    class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-3.5 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  >
+                    <option value="Pharmaceuticals">Pharmaceuticals</option>
+                    <option value="Medical Devices">Medical Devices</option>
+                    <option value="Cosmetics & MoCRA">Cosmetics & MoCRA</option>
+                    <option value="Food & Beverage">Food & Beverage</option>
+                    <option value="Dietary Supplements">Dietary Supplements</option>
+                    <option value="International Strategy">International Strategy</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="form-market" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+                    Target Market *
+                  </label>
+                  <select
+                    id="form-market"
+                    class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-3.5 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  >
+                    <option value="USA (FDA)">USA (FDA)</option>
+                    <option value="European Union (EMA / EU)">European Union (EMA / EU)</option>
+                    <option value="United Kingdom (MHRA)">United Kingdom (MHRA)</option>
+                    <option value="Canada (Health Canada)">Canada (Health Canada)</option>
+                    <option value="Multi-Region / Global">Multi-Region / Global</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="form-message" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+                  Project Details & Product Overview *
+                </label>
+                <textarea
+                  id="form-message"
+                  rows="4"
+                  required
+                  placeholder="Describe your product type, current manufacturing status, and target launch timeline..."
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-4 px-6 rounded-2xl text-base font-bold text-white dark:text-obsidian-950 bg-gradient-to-r from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400 hover:opacity-95 shadow-lg transition-all flex items-center justify-center gap-2"
+              >
+                <span>Submit Regulatory Inquiry</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- Instant Submission Confirmation State -->
+            <div id="form-success-banner" class="hidden mt-6 rounded-2xl border border-tealaccent-500/40 bg-tealaccent-500/10 p-5 text-slate-800 dark:text-slate-100">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-tealaccent-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-base">Regulatory Inquiry Received!</h4>
+                  <p id="form-success-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                    Thank you. Dr. Zia Ud Din and our regulatory team will review your submission and reply within 24 hours.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMPREHENSIVE FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-950 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white dark:text-obsidian-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-lg text-slate-900 dark:text-white">
+              WER <span class="text-brand-600 dark:text-brand-400">Regulatory</span> Solutions
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Strategic global regulatory affairs consultancy empowering life science, cosmetic, food, and supplement innovators to achieve rapid, compliant market authorization across FDA, EMA, MHRA, and Health Canada.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <button
+              type="button"
+              id="footer-theme-toggle"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-obsidian-900 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-colors"
+            >
+              <i data-lucide="sun-moon" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+              <span id="footer-theme-label">Switch Theme</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Regulated Industries Links -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white">
+            Regulated Sectors
+          </h4>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#services" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Pharmaceuticals & eCTD</a></li>
+            <li><a href="#services" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Medical Devices (510(k) / MDR)</a></li>
+            <li><a href="#services" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Cosmetics (MoCRA / CPNP)</a></li>
+            <li><a href="#services" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Food & Beverage Compliance</a></li>
+            <li><a href="#services" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Dietary Supplements & NDI</a></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white">
+            Company
+          </h4>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About Dr. Zia Ud Din</a></li>
+            <li><a href="#pathway-finder" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Pathway Quick-Finder</a></li>
+            <li><a href="#global-markets" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Global Jurisdictions</a></li>
+            <li><a href="#insights" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Knowledge Hub</a></li>
+            <li><a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Book Consultation</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Summary -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white">
+            Global Contact
+          </h4>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+              <span>hello@werregsolution.com</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+              <span>Bao'an District, Shenzhen, China 518104</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+              <span>Response Time: Within 24 Hours</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Legal & Disclaimer -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-500">
+        <p>© 2026 WER Regulatory Solutions (werregsolution.com). All rights reserved.</p>
+        <p class="text-center sm:text-right max-w-xl">
+          Regulatory Disclaimer: Information on this website is for regulatory guidance and does not constitute formal legal representation. All client submissions are governed by mutual NDA.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SERVICE DETAIL & FAQ MODAL ==================== -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="theme-card relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border p-6 sm:p-8 shadow-2xl">
+      <button
+        type="button"
+        onclick="closeServiceModal()"
+        aria-label="Close Modal"
+        class="absolute top-5 right-5 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-800"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modal-service-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500/15 text-brand-600 dark:text-brand-300 mb-3">
+        Domain Scope
+      </div>
+      <h3 id="modal-service-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white pr-10">
+        Service Title
+      </h3>
+      <p id="modal-service-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+        Detailed description...
+      </p>
+
+      <!-- Deliverables List -->
+      <div class="mt-6">
+        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-3">
+          Key Regulatory Deliverables
+        </h4>
+        <ul id="modal-service-deliverables" class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <!-- Domain FAQ Accordion -->
+      <div class="mt-7 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-3">
+          Frequently Asked Compliance Questions
+        </h4>
+        <div id="modal-service-faqs" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs text-slate-500 dark:text-slate-400">Need customized dossier support?</span>
+        <button
+          type="button"
+          id="modal-book-btn"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold text-white dark:text-obsidian-950 bg-gradient-to-r from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400"
+        >
+          Consult Dr. Zia on This Service
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ARTICLE READER MODAL ==================== -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="theme-card relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border p-6 sm:p-8 shadow-2xl">
+      <button
+        type="button"
+        onclick="closeArticleModal()"
+        aria-label="Close Article"
+        class="absolute top-5 right-5 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-800"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 text-xs font-semibold text-brand-600 dark:text-brand-400 mb-2">
+        <span id="article-modal-tag">Regulatory Briefing</span>
+        <span>•</span>
+        <span id="article-modal-readtime">5 min read</span>
+      </div>
+      <h3 id="article-modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white pr-10 leading-snug">
+        Article Title
+      </h3>
+      <div class="text-xs text-slate-500 dark:text-slate-400 mt-2 pb-5 border-b border-slate-200 dark:border-slate-800">
+        Reviewed by <strong class="text-slate-800 dark:text-slate-200">Dr. Zia Ud Din</strong> • Principal Regulatory Affairs Consultant
+      </div>
+
+      <div id="article-modal-body" class="mt-5 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        <!-- Article content injected dynamically -->
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <span class="text-xs text-slate-500 dark:text-slate-400">Questions about this regulation?</span>
+        <button
+          type="button"
+          onclick="closeArticleModal(); openZoomModal();"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white dark:text-obsidian-950 bg-brand-600 dark:bg-brand-400"
+        >
+          Ask Dr. Zia on Zoom
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ZOOM CONSULTATION SCHEDULER MODAL ==================== -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="theme-card relative w-full max-w-lg rounded-3xl border p-6 sm:p-8 shadow-2xl">
+      <button
+        type="button"
+        onclick="closeZoomModal()"
+        aria-label="Close Zoom Scheduler"
+        class="absolute top-5 right-5 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-800"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-brand-500/15 text-brand-600 dark:text-brand-300 mb-3">
+        <i data-lucide="video" class="w-3.5 h-3.5"></i>
+        <span>20-Min Discovery Zoom Session</span>
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">
+        Schedule Zoom with Dr. Zia Ud Din
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 mb-5">
+        Select your preferred date, time zone window, and email to receive an instant Zoom calendar invite.
+      </p>
+
+      <form id="zoom-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1">Your Name *</label>
+          <input type="text" id="zoom-name" required placeholder="Alex Morgan" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1">Email for Zoom Invite *</label>
+          <input type="email" id="zoom-email" required placeholder="alex@brand.com" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1">Preferred Date *</label>
+            <input type="date" id="zoom-date" required class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-3 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1">Time Window *</label>
+            <select id="zoom-slot" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-900 px-3 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option>09:00 AM – 11:00 AM (EST / US)</option>
+              <option>02:00 PM – 04:00 PM (GMT / UK)</option>
+              <option>03:00 PM – 05:00 PM (CET / EU)</option>
+              <option>10:00 AM – 05:00 PM (CST / Asia)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl text-sm font-bold text-white dark:text-obsidian-950 bg-gradient-to-r from-brand-600 to-tealaccent-600 dark:from-brand-400 dark:to-tealaccent-400 shadow-md">
+          Confirm Zoom Meeting Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING NOTIFICATION TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-obsidian-950 shadow-2xl text-sm font-semibold transition-all">
+    <i data-lucide="check-circle" class="w-5 h-5 text-tealaccent-400 dark:text-tealaccent-600 shrink-0"></i>
+    <span id="toast-message">Action completed!</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE APPLICATION LOGIC ==================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    /* ------------------------------------------------------------
+       1. DARK / LIGHT THEME ENGINE (Persisted + System Sync)
+    ------------------------------------------------------------ */
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const footerThemeToggleBtn = document.getElementById('footer-theme-toggle');
+    const footerThemeLabel = document.getElementById('footer-theme-label');
+
+    function updateThemeUI() {
+      const isDark = htmlEl.classList.contains('dark');
+      if (footerThemeLabel) {
+        footerThemeLabel.textContent = isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('wer-theme', isDark ? 'dark' : 'light');
+      updateThemeUI();
+      showToast(isDark ? 'Dark Obsidian Theme Enabled' : 'Light Clinical Theme Enabled');
+    }
+
+    themeToggleBtn.addEventListener('click', toggleTheme);
+    footerThemeToggleBtn.addEventListener('click', toggleTheme);
+    updateThemeUI();
+
+    /* ------------------------------------------------------------
+       2. MOBILE MENU DRAWER
+    ------------------------------------------------------------ */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    /* ------------------------------------------------------------
+       3. REGULATORY PATHWAY QUICK-FINDER MATRIX
+    ------------------------------------------------------------ */
+    const pathwayMatrix = {
+      pharma: {
+        usa: {
+          badge: 'US FDA • CDER / eCTD',
+          timeline: 'Est. Review: 6–12 Months',
+          title: 'FDA DMF, ANDA / NDA & OTC Monograph Pathway',
+          steps: [
+            'Type II/III Drug Master File (DMF) compilation in ICH eCTD v4.0 format',
+            'ANDA Generic or 505(b)(2) NDA dossier authoring & bioequivalence review',
+            'FDA Establishment Registration, NDC Labeler Code & SPL Drug Listing'
+          ]
+        },
+        eu: {
+          badge: 'EMA • EU Centralized / DCP',
+          timeline: 'Est. Review: 7–14 Months',
+          title: 'EMA Marketing Authorization & ASMF Dossier',
+          steps: [
+            'Active Substance Master File (ASMF) & CEP readiness assessment',
+            'EU Module 1–5 eCTD publishing & SmPC/PIL readability testing',
+            'EU GMP inspection readiness & Qualified Person (QP) release alignment'
+          ]
+        },
+        uk: {
+          badge: 'UK MHRA • Windsor / National',
+          timeline: 'Est. Review: 5–10 Months',
+          title: 'MHRA Marketing Authorization & UK eCTD Filing',
+          steps: [
+            'UK-specific Module 1 & eCTD submission via MHRA Submissions Portal',
+            'International Recognition Procedure (IRP) leveraging FDA/EMA approvals',
+            'UK Pharmacovigilance System Master File (PSMF) setup'
+          ]
+        },
+        canada: {
+          badge: 'Health Canada • TPD / BGTD',
+          timeline: 'Est. Review: 6–12 Months',
+          title: 'Health Canada ANDS / NDS & DIN Assignment',
+          steps: [
+            'Canadian Drug Master File (DMF) filing via Common Electronic Submissions Gateway',
+            'Abbreviated New Drug Submission (ANDS) & bilingual EN/FR Product Monograph',
+            'Drug Establishment Licence (DEL) GMP evidence review'
+          ]
+        }
+      },
+      devices: {
+        usa: {
+          badge: 'US FDA • CDRH 510(k)',
+          timeline: 'Est. Review: 3–6 Months',
+          title: 'FDA Medical Device Establishment & 510(k) Clearance',
+          steps: [
+            'Device classification (Class I, II, III) & predicate device substantial equivalence',
+            '510(k) Premarket Notification dossier, biocompatibility & software validation',
+            'Annual FDA Establishment Registration, Device Listing & UDI/GUDID compliance'
+          ]
+        },
+        eu: {
+          badge: 'EU MDR (2017/745) • CE Mark',
+          timeline: 'Est. Audit: 4–9 Months',
+          title: 'EU MDR Technical Documentation & CE Marking',
+          steps: [
+            'Annex II & III Technical File compilation + Clinical Evaluation Report (CER)',
+            'ISO 14971 Risk Management File & Post-Market Surveillance (PMS) plan',
+            'Notified Body audit preparation & EU Authorized Representative (EC REP) setup'
+          ]
+        },
+        uk: {
+          badge: 'UK MHRA • UKCA Marking',
+          timeline: 'Est. Setup: 2–6 Weeks',
+          title: 'MHRA Device Registration & UK Responsible Person',
+          steps: [
+            'UK MDR 2002 classification & UKCA / transitional CE mark verification',
+            'Appointment of UK Responsible Person (UKRP) & MHRA DORS registration',
+            'Post-market vigilance & UK-specific labeling compliance'
+          ]
+        },
+        canada: {
+          badge: 'Health Canada • MDL / MDEL',
+          timeline: 'Est. Review: 2–5 Months',
+          title: 'Medical Device Licence (MDL) & MDSAP Alignment',
+          steps: [
+            'Class I–IV classification & Medical Device Establishment Licence (MDEL)',
+            'Class II, III, IV MDL application supported by MDSAP ISO 13485 certificate',
+            'Bilingual English/French labeling & IFU verification'
+          ]
+        }
+      },
+      cosmetics: {
+        usa: {
+          badge: 'US FDA • MoCRA Mandatory',
+          timeline: 'Est. Setup: 1–3 Weeks',
+          title: 'FDA MoCRA Facility Registration & Product Listing',
+          steps: [
+            'Mandatory FDA Cosmetic Facility Registration (FEI) & Responsible Person setup',
+            'Electronic Cosmetic Product Listing via FDA Cosmetics Direct (SPL)',
+            'INCI ingredient safety substantiation, fragrance allergen & Amazon US compliance'
+          ]
+        },
+        eu: {
+          badge: 'EU 1223/2009 • CPNP',
+          timeline: 'Est. Setup: 2–4 Weeks',
+          title: 'EU CPNP Notification & CPSR Toxicological Report',
+          steps: [
+            'Cosmetic Product Safety Report (CPSR Part A & B) signed by qualified toxicologist',
+            'Product Information File (PIF) compilation & ISO 22716 GMP verification',
+            'EU Cosmetic Products Notification Portal (CPNP) submission & EU RP designation'
+          ]
+        },
+        uk: {
+          badge: 'UK Cosmetics Reg. • SCPN',
+          timeline: 'Est. Setup: 2–3 Weeks',
+          title: 'UK Submit Cosmetic Product Notification (SCPN)',
+          steps: [
+            'UK-compliant CPSR safety assessment & PIF dossier preparation',
+            'UK Responsible Person address & UK SCPN portal notification before launch',
+            'Restricted/prohibited ingredient screening against UK schedules'
+          ]
+        },
+        canada: {
+          badge: 'Health Canada • CNF',
+          timeline: 'Est. Setup: 1–2 Weeks',
+          title: 'Cosmetic Notification Form (CNF) & Hotlist Audit',
+          steps: [
+            'Screening formulation against Health Canada Cosmetic Ingredient Hotlist',
+            'Electronic Cosmetic Notification Form (CNF) filing within 10 days of first sale',
+            'Bilingual English/French INCI packaging & warning label review'
+          ]
+        }
+      },
+      food: {
+        usa: {
+          badge: 'US FDA • FSMA / FSVP',
+          timeline: 'Est. Setup: 1–2 Weeks',
+          title: 'FDA Food Facility Registration & Nutrition Labeling',
+          steps: [
+            'FDA Biennial Food Facility Registration (FFR) & US Agent designation',
+            '21 CFR 101 Nutrition Facts panel, allergen (FALCPA/FASTER) & ingredient review',
+            'FDA Prior Notice filings & Foreign Supplier Verification Program (FSVP) support'
+          ]
+        },
+        eu: {
+          badge: 'EFSA • EU FIC 1169/2011',
+          timeline: 'Est. Setup: 2–4 Weeks',
+          title: 'EU Food Information to Consumers & Novel Food Review',
+          steps: [
+            'Novel Food status verification under Regulation (EU) 2015/2283',
+            'Mandatory nutrition declaration, QUID calculation & 14 EU allergen highlighting',
+            'Health claims substantiation check against EFSA register'
+          ]
+        },
+        uk: {
+          badge: 'UK FSA • Post-Brexit Food Rules',
+          timeline: 'Est. Setup: 2–3 Weeks',
+          title: 'UK Food Standards Agency Labeling & Import Dossier',
+          steps: [
+            'GB food labeling compliance, Natasha’s Law allergen rules & UK FBO address',
+            'Additive, flavoring & contaminant limit verification',
+            'Export health certificate & IPAFFS import pre-notification guidance'
+          ]
+        },
+        canada: {
+          badge: 'CFIA • SFCR Compliance',
+          timeline: 'Est. Setup: 2–4 Weeks',
+          title: 'Safe Food for Canadians Regulations (SFCR) & Bilingual Labels',
+          steps: [
+            'Canadian Nutrition Facts Table (NFT) & Front-of-Package (FOP) symbol check',
+            'Mandatory English & French ingredient, net quantity & allergen declarations',
+            'Preventive Control Plan (PCP) & SFCR import license alignment'
+          ]
+        }
+      },
+      supplements: {
+        usa: {
+          badge: 'US FDA • DSHEA / NDI',
+          timeline: 'Est. Setup: 2–8 Weeks',
+          title: 'FDA Dietary Supplement & Structure/Function Compliance',
+          steps: [
+            'New Dietary Ingredient (NDI) 75-day premarket notification assessment',
+            '21 CFR 101.36 Supplement Facts panel & Structure/Function claim substantiation',
+            '30-day post-market Structure/Function claim notification & FDA Facility Reg.'
+          ]
+        },
+        eu: {
+          badge: 'EU Directive 2002/46/EC',
+          timeline: 'Est. Setup: 3–6 Weeks',
+          title: 'EU Food Supplement Notifications & Botanical Screening',
+          steps: [
+            'Vitamin/mineral upper safe levels & member-state national notifications',
+            'EFSA permitted health claims verification & Novel Food screening',
+            'EU labeling compliance & contaminants (PAHs, heavy metals) audit'
+          ]
+        },
+        uk: {
+          badge: 'UK DHSC • Food Supplements',
+          timeline: 'Est. Setup: 2–4 Weeks',
+          title: 'UK Food Supplement Formulation & Claim Compliance',
+          steps: [
+            'Great Britain Nutrition and Health Claims (NHC) register verification',
+            'Borderline medicine vs. supplement classification review with MHRA guidance',
+            'UK compliant Supplement Facts & mandatory advisory statements'
+          ]
+        },
+        canada: {
+          badge: 'Health Canada • NNHPD (NPN)',
+          timeline: 'Est. Review: 2–6 Months',
+          title: 'Natural Health Product (NPN) Site & Product Licensing',
+          steps: [
+            'Product Licence Application (PLA) via NNHPD Monograph or non-traditional route',
+            'Quality summary, finished product specifications & Foreign Site Reference Number',
+            'Natural Product Number (NPN) issuance & bilingual label verification'
+          ]
+        }
+      }
+    };
+
+    const finderCategory = document.getElementById('finder-category');
+    const finderMarket = document.getElementById('finder-market');
+    const pathwayBadge = document.getElementById('pathway-authority-badge');
+    const pathwayTimeline = document.getElementById('pathway-timeline');
+    const pathwayTitle = document.getElementById('pathway-title');
+    const pathwaySteps = document.getElementById('pathway-steps');
+    const pathwayCtaBtn = document.getElementById('pathway-cta-btn');
+
+    function renderPathway() {
+      const cat = finderCategory.value;
+      const mkt = finderMarket.value;
+      const data = pathwayMatrix[cat][mkt];
+
+      pathwayBadge.textContent = data.badge;
+      pathwayTimeline.textContent = data.timeline;
+      pathwayTitle.textContent = data.title;
+
+      pathwaySteps.innerHTML = data.steps.map(step => `
+        <li class="flex items-start gap-2">
+          <svg class="w-4 h-4 text-tealaccent-600 dark:text-tealaccent-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>${step}</span>
+        </li>
+      `).join('');
+    }
+
+    finderCategory.addEventListener('change', renderPathway);
+    finderMarket.addEventListener('change', renderPathway);
+    renderPathway();
+
+    // Auto-fill Contact Form from Pathway Quick-Finder
+    pathwayCtaBtn.addEventListener('click', () => {
+      const catText = finderCategory.options[finderCategory.selectedIndex].text;
+      const mktText = finderMarket.options[finderMarket.selectedIndex].text;
+      const formMessage = document.getElementById('form-message');
+      formMessage.value = `Hello Dr. Zia, I would like a tailored regulatory roadmap for:\n• Category: ${catText}\n• Target Market: ${mktText}\n• Pathway: ${pathwayTitle.textContent}\n\nPlease advise on next steps and timelines.`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      showToast('Pathway details pre-filled in consultation form!');
+    });
+
+    /* ------------------------------------------------------------
+       4. REGULATED INDUSTRIES & SERVICES DATA + MODAL
+    ------------------------------------------------------------ */
+    const servicesData = [
+      {
+        id: 'pharma',
+        category: 'pharma',
+        badge: 'Pharmaceuticals',
+        icon: 'pill',
+        title: 'Pharmaceuticals & Drug Regulatory Affairs',
+        summary: 'Complete CMC & clinical regulatory support for APIs, generic drugs, novel therapeutics, and OTC monograph products across FDA, EMA, MHRA, and Health Canada.',
+        highlights: ['Drug Master Files (DMF)', 'ANDA, NDA & IND Applications', 'eCTD Compilation & Publishing', 'API & GMP Compliance'],
+        deliverables: [
+          'Type II, III & IV Drug Master Files (DMF)',
+          'ANDA, 505(b)(2) NDA & IND Dossiers',
+          'ICH eCTD Compilation, Validation & Publishing',
+          'OTC Monograph & NDC Labeler Compliance',
+          'API & cGMP Audit Gap Remediation',
+          'Structured Product Labeling (SPL) & SmPC'
+        ],
+        faqs: [
+          { q: 'Do you support electronic gateway submissions to the US FDA?', a: 'Yes. We compile, validate against FDA/ICH technical conformance guides, and transmit eCTD sequences directly via the FDA Electronic Submissions Gateway (ESG).' },
+          { q: 'Can you assist API manufacturers in China/Asia with US & EU DMF filings?', a: 'Absolutely. We specialize in bridging Asian API manufacturers with Western regulatory expectations, authoring Module 3 Quality sections and managing Letters of Authorization (LOA).' }
+        ]
+      },
+      {
+        id: 'devices',
+        category: 'devices',
+        badge: 'Medical Devices',
+        icon: 'activity',
+        title: 'Medical Devices & IVD Compliance',
+        summary: 'End-to-end premarket clearance, establishment registration, and technical file engineering for Class I–III medical devices and diagnostics.',
+        highlights: ['FDA 510(k) & Establishment Reg.', 'EU MDR (2017/745) Compliance', 'CE Marking & UKCA Guidance', 'ISO 14971 Risk Management'],
+        deliverables: [
+          'FDA 510(k) Premarket Notification Dossiers',
+          'FDA Establishment Registration & UDI Listing',
+          'EU MDR Technical Documentation (Annex II & III)',
+          'CE Marking & UKCA / MHRA DORS Registration',
+          'ISO 14971 Risk Management & Clinical Evaluation (CER)',
+          'ISO 13485 QMS Gap Assessment'
+        ],
+        faqs: [
+          { q: 'How do we determine if our device needs a 510(k) or is Class I exempt?', a: 'We perform a formal FDA Product Code & predicate device classification analysis under 21 CFR Parts 862–892 before initiating any submission.' },
+          { q: 'Do you help transition legacy MDD devices to EU MDR?', a: 'Yes, we remediate gap areas including Clinical Evaluation Reports (CER), Post-Market Clinical Follow-up (PMCF), and GSPR checklists.' }
+        ]
+      },
+      {
+        id: 'cosmetics',
+        category: 'cosmetics',
+        badge: 'Cosmetics & MoCRA',
+        icon: 'sparkles',
+        title: 'Cosmetic Compliance (MoCRA, CPNP & Amazon)',
+        summary: 'Rapid, audit-proof cosmetic registrations, toxicological safety assessments, INCI ingredient reviews, and Amazon US marketplace compliance.',
+        highlights: ['FDA MoCRA Facility & Listing', 'EU CPNP & CPSR Safety Reports', 'INCI & Label Review', 'Amazon US Import Compliance'],
+        deliverables: [
+          'FDA MoCRA Facility Registration & Product Listing',
+          'EU CPNP & UK SCPN Portal Notifications',
+          'CPSR Toxicological Safety Assessments & PIF',
+          'INCI Ingredient & Fragrance Allergen Screening',
+          'Amazon US Cosmetic Compliance & COA Review',
+          'US Responsible Person & Adverse Event SOPs'
+        ],
+        faqs: [
+          { q: 'Is FDA MoCRA registration mandatory for foreign cosmetic brands selling in the USA?', a: 'Yes. Under the Modernization of Cosmetics Regulation Act (MoCRA), both domestic and foreign manufacturing facilities must register with the FDA and list every marketed cosmetic product.' },
+          { q: 'Can you resolve Amazon US cosmetic listing suspensions?', a: 'Yes. We audit your product labels, verify FDA MoCRA listing numbers, check prohibited drug claims, and prepare the exact compliance documentation Amazon requires.' }
+        ]
+      },
+      {
+        id: 'food',
+        category: 'food',
+        badge: 'Food & Beverage',
+        icon: 'utensils',
+        title: 'Food & Beverage Regulatory Compliance',
+        summary: 'Seamless international food export readiness, FDA facility registration, Prior Notice customs clearance, and nutrition labeling verification.',
+        highlights: ['FDA Food Facility Registration', 'Prior Notice Submissions', 'Nutrition & Label Review', 'Export & FSMA Guidance'],
+        deliverables: [
+          'FDA Biennial Food Facility Registration (FFR)',
+          'FDA Prior Notice Import Submissions',
+          '21 CFR 101 Nutrition Facts & Allergen Review',
+          'EU FIC (1169/2011) & CFIA Bilingual Labeling',
+          'FSMA / FSVP Importer Compliance Documentation',
+          'Food Additive & GRAS Regulatory Review'
+        ],
+        faqs: [
+          { q: 'What causes most FDA customs detentions for imported food products?', a: 'Missing Prior Notice filings, outdated Food Facility Registration numbers, undeclared major allergens, or non-compliant Nutrition Facts formatting are the leading causes—all of which we prevent.' }
+        ]
+      },
+      {
+        id: 'supplements',
+        category: 'supplements',
+        badge: 'Dietary Supplements',
+        icon: 'leaf',
+        title: 'Dietary Supplements & Nutraceuticals',
+        summary: 'Scientifically substantiated supplement compliance covering NDI notifications, Supplement Facts panels, health claims, and global NPN licensing.',
+        highlights: ['NDI Notifications', 'FDA Facility Registration', 'Structure/Function Claims', 'Supplement Facts Labels'],
+        deliverables: [
+          'New Dietary Ingredient (NDI) Safety Notifications',
+          'FDA Dietary Supplement Facility Registration',
+          'Structure/Function Claims Review & 30-Day Notice',
+          '21 CFR 101.36 Supplement Facts Label Audit',
+          'Health Canada NPN (Natural Health Product) Filings',
+          'cGMP (21 CFR Part 111) SOP Guidance'
+        ],
+        faqs: [
+          { q: 'What is the difference between a Structure/Function claim and an unapproved drug claim?', a: 'Structure/Function claims describe how a nutrient affects normal body structure or function (e.g., "supports immune health"), whereas disease claims (e.g., "prevents viral infection") classify the product as an unapproved drug.' }
+        ]
+      },
+      {
+        id: 'strategy',
+        category: 'strategy',
+        badge: 'Global Strategy',
+        icon: 'compass',
+        title: 'International Regulatory Strategy & Lifecycle',
+        summary: 'Executive regulatory roadmaps, multi-country gap analyses, due diligence, and post-market lifecycle management for expanding brands.',
+        highlights: ['Regulatory Gap Analysis', 'USA, UK, EU & Canada Roadmaps', 'Post-Market Surveillance', 'Regulatory Due Diligence'],
+        deliverables: [
+          'Multi-Market Regulatory Gap & Feasibility Analysis',
+          'Synchronized USA, EU, UK & Canada Launch Roadmaps',
+          'Post-Market Surveillance (PMS) & Vigilance Systems',
+          'Variation, Renewal & Lifecycle Maintenance',
+          'Pre-Submission Agency Meeting Briefing Books',
+          'M&A / Investor Regulatory Due Diligence'
+        ],
+        faqs: [
+          { q: 'Which market should we enter first: USA, EU, UK, or Canada?', a: 'We evaluate your product classification, clinical/safety data package, and commercial goals to sequence the fastest initial approval while reusing core technical documentation for subsequent markets.' }
+        ]
+      }
+    ];
+
+    const servicesGrid = document.getElementById('services-grid');
+    const filterBtns = document.querySelectorAll('.service-filter-btn');
+
+    function renderServices(filter = 'all') {
+      const filtered = filter === 'all' ? servicesData : servicesData.filter(s => s.category === filter);
+
+      servicesGrid.innerHTML = filtered.map(service => `
+        <article class="theme-card rounded-3xl border p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-soft-light dark:hover:shadow-soft-dark group">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i data-lucide="${service.icon}" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 dark:bg-obsidian-900 text-slate-600 dark:text-slate-300">
+                ${service.badge}
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2.5 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+              ${service.title}
+            </h3>
+
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+              ${service.summary}
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 border-t border-slate-200/80 dark:border-slate-800 pt-4 mb-6">
+              ${service.highlights.map(item => `
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-tealaccent-600 dark:text-tealaccent-400 shrink-0"></i>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="openServiceModal('${service.id}')"
+            class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-obsidian-900 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-400 dark:hover:text-obsidian-950 transition-colors flex items-center justify-center gap-2"
+          >
+            <span>View Full Scope & FAQs</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.className = 'service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all';
+        });
+        btn.className = 'service-filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white dark:bg-brand-400 dark:text-obsidian-950 shadow-sm transition-all';
+        renderServices(btn.dataset.filter);
+      });
+    });
+
+    renderServices();
+
+    // Service Modal Logic
+    const serviceModal = document.getElementById('service-modal');
+    function openServiceModal(id) {
+      const s = servicesData.find(item => item.id === id);
+      if (!s) return;
+
+      document.getElementById('modal-service-badge').textContent = s.badge;
+      document.getElementById('modal-service-title').textContent = s.title;
+      document.getElementById('modal-service-desc').textContent = s.summary;
+
+      document.getElementById('modal-service-deliverables').innerHTML = s.deliverables.map(d => `
+        <li class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200/60 dark:border-slate-800">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-tealaccent-600 dark:text-tealaccent-400 shrink-0 mt-0.5"></i>
+          <span>${d}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-service-faqs').innerHTML = s.faqs.map(faq => `
+        <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-obsidian-900/70 p-4">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-xs sm:text-sm text-slate-900 dark:text-white list-none">
+            <span>${faq.q}</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            ${faq.a}
+          </p>
+        </details>
+      `).join('');
+
+      document.getElementById('modal-book-btn').onclick = () => {
+        closeServiceModal();
+        document.getElementById('form-industry').value = s.badge;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      };
+
+      serviceModal.classList.remove('hidden');
+      serviceModal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeServiceModal() {
+      serviceModal.classList.add('hidden');
+      serviceModal.classList.remove('flex');
+    }
+
+    /* ------------------------------------------------------------
+       5. REGULATORY KNOWLEDGE HUB (ARTICLES & READER MODAL)
+    ------------------------------------------------------------ */
+    const articlesData = [
+      {
+        id: 'mocra-guide',
+        category: 'Cosmetics',
+        readTime: '6 min read',
+        title: 'FDA MoCRA Cosmetic Facility Registration & Product Listing: Complete Enforcement Checklist',
+        excerpt: 'Understand mandatory FEI facility registration, Cosmetics Direct SPL product listings, Responsible Person obligations, and adverse event recordkeeping.',
+        content: [
+          'The Modernization of Cosmetics Regulation Act (MoCRA) represents the most significant expansion of FDA authority over cosmetics since 1938. Every domestic and foreign facility that manufactures or processes cosmetic products distributed in the United States must maintain an active FDA Establishment Identifier (FEI) and renew registration biennially.',
+          'In addition to facility registration, the Responsible Person—whose name appears on the product label—must submit a detailed Cosmetic Product Listing via the FDA Cosmetics Direct electronic portal. This includes the product category code, full INCI ingredient list, and manufacturing facility FEI.',
+          'At WER Regulatory Solutions, we execute end-to-end MoCRA readiness: securing your US Agent and FEI, auditing labels for prohibited therapeutic claims, substantiating ingredient safety, and filing SPL product listings accurately.'
+        ]
+      },
+      {
+        id: 'anda-ectd-guide',
+        category: 'Pharma',
+        readTime: '8 min read',
+        title: 'ANDA Generic Drug Approval & eCTD Submission Roadmap: Avoiding Refuse-to-Receive (RTR)',
+        excerpt: 'Key CMC stability, Type II DMF completeness, and ICH eCTD Module 1–5 technical validation steps to accelerate generic pharmaceutical review.',
+        content: [
+          'Securing FDA approval for an Abbreviated New Drug Application (ANDA) requires flawless alignment between the drug product applicant and the Active Pharmaceutical Ingredient (API) Drug Master File (DMF) holder.',
+          'A single technical validation error in eCTD Module 3 (Quality) or an incomplete DMF Completeness Assessment can trigger an immediate Refuse-to-Receive (RTR) letter, delaying market entry by 6 to 12 months.',
+          'Our pharmaceutical regulatory team conducts pre-submission eCTD technical audits, authors comprehensive Quality Overall Summaries (QOS), and manages FDA Electronic Submissions Gateway (ESG) transmissions.'
+        ]
+      },
+      {
+        id: 'amazon-cosmetic-compliance',
+        category: 'Cosmetics',
+        readTime: '5 min read',
+        title: 'Amazon US Cosmetic & Topical OTC Import Compliance: Preventing Listing Suppressions',
+        excerpt: 'How international beauty and skincare brands can satisfy Amazon compliance audits, FDA MoCRA requirements, and INCI labeling rules.',
+        content: [
+          'Amazon US has tightened compliance enforcement across all beauty, skincare, and personal care categories. Sellers are routinely asked to provide proof of FDA MoCRA registration, compliant product packaging images, and Certificates of Analysis (COA).',
+          'Furthermore, products making anti-acne, SPF sunscreen, anti-dandruff, or skin-whitening claims are legally regulated by the FDA as Over-the-Counter (OTC) drugs—requiring NDC registration and OTC Monograph compliance rather than cosmetic listing.',
+          'WER Regulatory Solutions audits your product claims, restructures non-compliant labels, completes your FDA registration, and prepares audit-ready compliance packets for Amazon approval.'
+        ]
+      },
+      {
+        id: 'supplements-food-compliance',
+        category: 'Food & Supplements',
+        readTime: '7 min read',
+        title: 'FDA Dietary Supplement & Food Compliance: NDI Notifications, DSHEA & 21 CFR Labeling',
+        excerpt: 'Navigating Structure/Function claims, Supplement Facts formatting, Food Facility Registration, and Prior Notice customs requirements.',
+        content: [
+          'Dietary supplements and functional foods entering the United States must comply with DSHEA and 21 CFR Part 101 labeling mandates. Any dietary ingredient not marketed in the US prior to October 15, 1994 requires a New Dietary Ingredient (NDI) notification submitted at least 75 days prior to interstate commerce.',
+          'Equally critical is claim substantiation: Structure/Function claims must be truthful, non-misleading, accompanied by the mandatory FDA disclaimer, and notified to the FDA within 30 days of marketing.',
+          'We guide nutraceutical and food exporters through FDA facility registration, Supplement/Nutrition Facts design, NDI safety dossiers, and Prior Notice import filings.'
+        ]
+      }
+    ];
+
+    const articlesGrid = document.getElementById('articles-grid');
+    const blogFilterBtns = document.querySelectorAll('.blog-filter-btn');
+
+    function renderArticles(filter = 'all') {
+      const filtered = filter === 'all' ? articlesData : articlesData.filter(a => a.category === filter);
+
+      articlesGrid.innerHTML = filtered.map(article => `
+        <article class="theme-card rounded-3xl border p-6 sm:p-8 flex flex-col justify-between hover:-translate-y-1 hover:shadow-soft-light dark:hover:shadow-soft-dark transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-3">
+              <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-300">
+                ${article.category}
+              </span>
+              <span class="text-slate-500 dark:text-slate-400">${article.readTime}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-3 leading-snug">
+              ${article.title}
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+              ${article.excerpt}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">By Dr. Zia Ud Din</span>
+            <button
+              type="button"
+              onclick="openArticleModal('${article.id}')"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-600 dark:text-brand-400 hover:underline"
+            >
+              <span>Read Full Briefing</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    blogFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        blogFilterBtns.forEach(b => {
+          b.className = 'blog-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all';
+        });
+        btn.className = 'blog-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white dark:bg-brand-400 dark:text-obsidian-950 transition-all';
+        renderArticles(btn.dataset.blogFilter);
+      });
+    });
+
+    renderArticles();
+
+    const articleModal = document.getElementById('article-modal');
+    function openArticleModal(id) {
+      const a = articlesData.find(item => item.id === id);
+      if (!a) return;
+
+      document.getElementById('article-modal-tag').textContent = a.category;
+      document.getElementById('article-modal-readtime').textContent = a.readTime;
+      document.getElementById('article-modal-title').textContent = a.title;
+      document.getElementById('article-modal-body').innerHTML = a.content.map(p => `<p>${p}</p>`).join('');
+
+      articleModal.classList.remove('hidden');
+      articleModal.classList.add('flex');
+    }
+
+    function closeArticleModal() {
+      articleModal.classList.add('hidden');
+      articleModal.classList.remove('flex');
+    }
+
+    /* ------------------------------------------------------------
+       6. ZOOM MODAL, CONSULTATION FORM & UTILITY HELPERS
+    ------------------------------------------------------------ */
+    const zoomModal = document.getElementById('zoom-modal');
+    function openZoomModal() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('zoom-date').valueAsDate = tomorrow;
+      zoomModal.classList.remove('hidden');
+      zoomModal.classList.add('flex');
+    }
+
+    function closeZoomModal() {
+      zoomModal.classList.add('hidden');
+      zoomModal.classList.remove('flex');
+    }
+
+    document.getElementById('zoom-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('zoom-name').value;
+      const date = document.getElementById('zoom-date').value;
+      const slot = document.getElementById('zoom-slot').value;
+      closeZoomModal();
+      e.target.reset();
+      showToast(`Zoom request confirmed for ${name} on ${date} (${slot})!`);
+    });
+
+    document.getElementById('consultation-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('form-name').value;
+      const industry = document.getElementById('form-industry').value;
+      const market = document.getElementById('form-market').value;
+
+      const banner = document.getElementById('form-success-banner');
+      const bannerText = document.getElementById('form-success-text');
+      bannerText.textContent = `Thank you, ${name}. Your ${industry} inquiry for ${market} has been logged. Dr. Zia Ud Din will respond to your email within 24 hours.`;
+      banner.classList.remove('hidden');
+
+      e.target.reset();
+      showToast('Regulatory inquiry submitted successfully!');
+    });
+
+    // Clipboard copy using execCommand fallback for iFrame safety
+    function copyEmail() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'hello@werregsolution.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied hello@werregsolution.com to clipboard!');
+    }
+
+    // Toast notification
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3600);
+    }
+
+    // Close modals on backdrop click or Escape key
+    [serviceModal, articleModal, zoomModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeServiceModal();
+        closeArticleModal();
+        closeZoomModal();
+      }
+    });
+  </script>
+</body>
+</html>
